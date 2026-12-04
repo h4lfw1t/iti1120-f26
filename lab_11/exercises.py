@@ -100,3 +100,14 @@ def gcd(a: int, b: int) -> int:
         return a
     else:
         return gcd(b, a % b)
+
+gcd_test_cases = {
+    (24, 36): 12,
+    (100, 25): 25,
+    (17, 13): 1,
+    (1000, 1000): 1000,
+    (1, 1): 1
+}
+for test_case, expected_result in gcd_test_cases.items():
+    result = gcd(test_case[0], test_case[1])
+    print(f"gcd({test_case[0]}, {test_case[1]}) = {result}, expected: {expected_result}")
