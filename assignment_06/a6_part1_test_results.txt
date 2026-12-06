@@ -1,0 +1,141 @@
+Enter the name of the file: b.txt
+There is no file with that name. Try again.
+Enter the name of the file: grrrr
+There is no file with that name. Try again.
+Enter the name of the file: einstein.txt
+Enter one or more words separated by spaces, or 'q' to quit:         the
+Lines containing all query words: [3, 4, 7]
+[Test stopped after repeated output from the program.]
+Enter the name of the file: einstein.txt
+Enter one or more words separated by spaces, or 'q' to quit: the is
+Lines containing all query words: [3, 7]
+[Test stopped after repeated output from the program.]
+Enter the name of the file: einstein.txt
+Enter one or more words separated by spaces, or 'q' to quit: true knowledge imagination
+Lines containing all query words: [3]
+[Test stopped after repeated output from the program.]
+Enter the name of the file: einstein.txt
+Enter one or more words separated by spaces, or 'q' to quit: bla
+Lines containing all query words: []
+[Test stopped after repeated output from the program.]
+Enter the name of the file: einstein.txt
+Enter one or more words separated by spaces, or 'q' to quit: can't
+Lines containing all query words: []
+[Test stopped after repeated output from the program.]
+Enter the name of the file: einstein.txt
+Enter one or more words separated by spaces, or 'q' to quit: 
+Lines containing all query words: []
+[Test stopped after repeated output from the program.]
+Enter the name of the file: einstein.txt
+Enter one or more words separated by spaces, or 'q' to quit: ?
+Lines containing all query words: []
+[Test stopped after repeated output from the program.]
+Enter the name of the file: einstein.txt
+Enter one or more words separated by spaces, or 'q' to quit: a
+Lines containing all query words: []
+[Test stopped after repeated output from the program.]
+Enter the name of the file: einstein.txt
+Enter one or more words separated by spaces, or 'q' to quit: nature
+Lines containing all query words: [2]
+[Test stopped after repeated output from the program.]
+Enter the name of the file: einstein.txt
+Enter one or more words separated by spaces, or 'q' to quit: THE
+Lines containing all query words: [3, 4, 7]
+[Test stopped after repeated output from the program.]
+Enter the name of the file: einstein.txt
+Enter one or more words separated by spaces, or 'q' to quit: tHe
+Lines containing all query words: [3, 4, 7]
+[Test stopped after repeated output from the program.]
+Enter the name of the file: einstein.txt
+Enter one or more words separated by spaces, or 'q' to quit: man becomes
+Lines containing all query words: []
+[Test stopped after repeated output from the program.]
+Enter the name of the file: einstein.txt
+Enter one or more words separated by spaces, or 'q' to quit: harry potter
+Lines containing all query words: []
+[Test stopped after repeated output from the program.]
+Enter the name of the file: einstein.txt
+Enter one or more words separated by spaces, or 'q' to quit: harry man
+Lines containing all query words: []
+[Test stopped after repeated output from the program.]
+Enter the name of the file: einstein.txt
+Enter one or more words separated by spaces, or 'q' to quit: man harry
+Lines containing all query words: []
+[Test stopped after repeated output from the program.]
+Enter the name of the file: einstein.txt
+Enter one or more words separated by spaces, or 'q' to quit: man one two
+Lines containing all query words: []
+[Test stopped after repeated output from the program.]
+Enter the name of the file: einstein.txt
+Enter one or more words separated by spaces, or 'q' to quit: q
+
+>>> f=open_file()
+Enter the name of the file: ah.txt
+There is no file with that name. Try again.
+[Test stopped after repeated output from open_file().]
+>>> f=open_file()
+Enter the name of the file: einstein.txt
+>>> f
+<_io.TextIOWrapper name='einstein.txt' mode='r' encoding='utf-8'>
+>>> d=read_file(f)
+>>> d
+{'try': {1}, 'not': {1, 3}, 'to': {1}, 'become': {1}, 'man': {1}, 'of': {1, 3, 5}, 'success': {1}, 'but': {1, 3}, 'rather': {1}, 'value': {1}, 'look': {2}, 'deep': {2}, 'into': {2}, 'nature': {2}, 'and': {2, 7}, 'then': {2}, 'you': {2, 6}, 'will': {2}, 'understand': {2}, 'everything': {2}, 'better': {2}, 'the': {3, 4, 7}, 'true': {3}, 'sign': {3}, 'intelligence': {3}, 'is': {3, 7}, 'knowledge': {3}, 'imagination': {3}, 'we': {4}, 'cannot': {4}, 'solve': {4}, 'our': {4}, 'problems': {4}, 'with': {4}, 'same': {4}, 'thinking': {4}, 'used': {4}, 'when': {4}, 'created': {4}, 'them': {4}, 'weakness': {5}, 'attitude': {5}, 'becomes': {5}, 'character': {5}, 'cant': {6}, 'blame': {6}, 'gravity': {6}, 'for': {6}, 'falling': {6}, 'in': {6}, 'love': {6}, 'difference': {7}, 'between': {7}, 'stupidity': {7}, 'genius': {7}, 'that': {7}, 'has': {7}, 'its': {7}, 'limits': {7}}
+>>> find_coexistance(d," the has")
+[7]
+>>> find_coexistance(d," the is ")
+[3, 7]
+>>>
+>>> normalize_word("Can't")
+cant
+>>> add_word_line(d, 'sample', 8)
+{8}
+>>> intersect_update({1, 2, 3}, {2, 3, 4})
+{2, 3}
+
+1.3 Testing with gettysburg.txt file
+Enter the name of the file: gettysburg.txt
+Enter one or more words separated by spaces, or 'q' to quit: nation
+Lines containing all query words: [2, 6, 9, 23]
+[Test stopped after repeated output from the program.]
+Enter the name of the file: gettysburg.txt
+Enter one or more words separated by spaces, or 'q' to quit: here dead
+Lines containing all query words: [14, 22]
+[Test stopped after repeated output from the program.]
+Enter the name of the file: gettysburg.txt
+Enter one or more words separated by spaces, or 'q' to quit: It is
+Lines containing all query words: [10, 17, 19]
+[Test stopped after repeated output from the program.]
+Enter the name of the file: gettysburg.txt
+Enter one or more words separated by spaces, or 'q' to quit: 4you
+Lines containing all query words: [27]
+[Test stopped after repeated output from the program.]
+Enter the name of the file: gettysburg.txt
+Enter one or more words separated by spaces, or 'q' to quit: Q
+
+1.4 Testing with WarAndPiece.txt file
+Enter the name of the file: WarAndPiece.txt
+Enter one or more words separated by spaces, or 'q' to quit: hard life
+Lines containing all query words: [33953, 49922, 60869]
+[Test stopped after repeated output from the program.]
+Enter the name of the file: WarAndPiece.txt
+Enter one or more words separated by spaces, or 'q' to quit: 2013
+Lines containing all query words: [17]
+[Test stopped after repeated output from the program.]
+Enter the name of the file: WarAndPiece.txt
+Enter one or more words separated by spaces, or 'q' to quit: VIII
+Lines containing all query words: [52, 110, 154, 194, 228, 274, 328, 356, 402, 450, 530, 600, 634, 674, 714, 756, 790, 2079, 8264, 13577, 17689, 20153, 23726, 27877, 30215, 33840, 38274, 45012, 51021, 53356, 55805, 58145, 61010, 63871]
+[Test stopped after repeated output from the program.]
+Enter the name of the file: WarAndPiece.txt
+Enter one or more words separated by spaces, or 'q' to quit: black-eyed
+Lines containing all query words: []
+[Test stopped after repeated output from the program.]
+Enter the name of the file: WarAndPiece.txt
+Enter one or more words separated by spaces, or 'q' to quit: black-eyed wide-mouthed
+Lines containing all query words: []
+[Test stopped after repeated output from the program.]
+Enter the name of the file: WarAndPiece.txt
+Enter one or more words separated by spaces, or 'q' to quit: What's the good of denying it, my dear?
+Lines containing all query words: []
+[Test stopped after repeated output from the program.]
+Enter the name of the file: WarAndPiece.txt
+Enter one or more words separated by spaces, or 'q' to quit: q
