@@ -10,17 +10,19 @@ def open_file():
             return fp
         except FileNotFoundError:
             print("There is no file with that name. Try again.")
+            file_name = input("Enter the name of the file: ")
         except Exception as e:
             print("An error occurred:", e)
+            file_name = input("Enter the name of the file: ")
 
 def normalize_word(word: str) -> str:
     """
-    Removes punctuation and converts word to lowercase
+    Removes punctuation, numbers, and converts word to lowercase
 
     :param word: The word to be normalized
     :return: The normalized word
     """
-    cleaned_line = ''.join(filter(str.isalnum, word))
+    cleaned_line = ''.join(filter(str.isalpha, word))
     return cleaned_line.strip(string.punctuation).lower()
 
 def add_word_line(word_dict: dict, word: str, ln_num: int):
@@ -65,6 +67,12 @@ def find_coexistance(D, query):
     '''(dict,str)->list
     See the assignment text for what this function should do'''
     query_words = query.split()
+
+    if len(query_words) == 0:
+        raise ValueError("Word '' not in the file.")
+    elif len(query_words) == 1 and query_words[0] not in D:
+        raise ValueError(f"Word '{query_words[0]}' not in the file.")
+
     coexistant_lines = set()
     for word in query_words:
         if word not in D:
@@ -83,10 +91,17 @@ file=open_file()
 d=read_file(file)
 query=input("Enter one or more words separated by spaces, or 'q' to quit: ").strip().lower()
 
-if query != 'q':
+while query != 'q':
+    cleaned_query = ' '.join(normalize_word(word) for word in query.split())
     try:
-        coexistant_lines = find_coexistance(d, query)
+        coexistant_lines = find_coexistance(d, cleaned_query)
         if coexistant_lines:
-            print("Lines containing all query words:", coexistant_lines)
+            print("The one or more works you entered coexisted in the following lines of the file:")
+            print(*coexistant_lines)
         else:
-
+            print("The one or more words you entered does not coexist in a same line of the file.")
+    except ValueError as e:
+        print(e)
+    query=input("Enter one or more words separated by spaces, or 'q' to quit: ").strip().lower()
+else:
+    exit()

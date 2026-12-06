@@ -30,7 +30,12 @@ def load_module(module_name, module_path, inputs=()):
     input_values = iter(inputs)
     with patch.object(builtins, "input", side_effect=lambda _="": next(input_values)):
         with contextlib.redirect_stdout(io.StringIO()):
-            spec.loader.exec_module(module)
+            try:
+                spec.loader.exec_module(module)
+            except SystemExit as error:
+                # Part 1 calls exit() when its interactive driver receives "q".
+                if error.code not in (None, 0):
+                    raise
     return module
 
 
@@ -59,12 +64,12 @@ class TestPart1(unittest.TestCase):
         self.assertEqual(
             words_by_line,
             {
-                "2nd" : {2},
                 "cant": {1, 2},
                 "stop": {1, 2},
                 "firstborn": {1},
                 "and": {1},
                 "reenter": {1},
+                "nd": {2},
                 "punctuationonly": {4},
                 "line": {4},
             },
@@ -89,35 +94,39 @@ class TestPart1(unittest.TestCase):
         self.assertEqual(part1.find_coexistance(index, " alpha   beta\tgamma "), [4, 9])
         self.assertEqual(part1.find_coexistance(index, "beta"), [4, 9])
 
-    def test_find_coexistance_returns_no_lines_for_unknown_or_noncoexisting_words(self):
+    def test_find_coexistance_handles_unknown_and_noncoexisting_words(self):
         index = {"alpha": {1, 2}, "beta": {3, 4}}
 
-        self.assertEqual(part1.find_coexistance(index, "missing"), [])
-        self.assertEqual(part1.find_coexistance(index, "alpha missing"), [])
         self.assertEqual(part1.find_coexistance(index, "alpha beta"), [])
+        for query in ("missing", "alpha missing"):
+            with self.subTest(query=query), self.assertRaisesRegex(
+                ValueError, "not in the file"
+            ):
+                part1.find_coexistance(index, query)
 
-    def test_find_coexistance_empty_query_returns_empty_list(self):
-        self.assertEqual(part1.find_coexistance({"alpha": {1}}, " \t "), [])
+    def test_find_coexistance_empty_query_raises_value_error(self):
+        with self.assertRaisesRegex(ValueError, "Word '' not in the file"):
+            part1.find_coexistance({"alpha": {1}}, " \t ")
 
-    # def test_open_file_retries_after_a_missing_path(self):
-    #     with tempfile.TemporaryDirectory() as directory:
-    #         filename = Path(directory) / "readable.txt"
-    #         filename.write_text("test contents\n", encoding="utf-8")
-    #         output = io.StringIO()
-    #         with patch.object(
-    #             builtins,
-    #             "input",
-    #             side_effect=["missing-file.txt", str(filename)],
-    #         ), contextlib.redirect_stdout(output):
-    #             source = part1.open_file()
-    #
-    #         if source is None:
-    #             self.fail("open_file() did not return a readable file")
-    #         try:
-    #             self.assertEqual(source.read(), "test contents\n")
-    #         finally:
-    #             source.close()
-    #         self.assertIn("There is no file with that name", output.getvalue())
+    def test_open_file_retries_after_a_missing_path(self):
+        with tempfile.TemporaryDirectory() as directory:
+            filename = Path(directory) / "readable.txt"
+            filename.write_text("test contents\n", encoding="utf-8")
+            output = io.StringIO()
+            with patch.object(
+                builtins,
+                "input",
+                side_effect=["missing-file.txt", str(filename)],
+            ), contextlib.redirect_stdout(output):
+                source = part1.open_file()
+
+            if source is None:
+                self.fail("open_file() did not return a readable file")
+            try:
+                self.assertEqual(source.read(), "test contents\n")
+            finally:
+                source.close()
+            self.assertIn("There is no file with that name", output.getvalue())
 
 
 class TestPoint(unittest.TestCase):

@@ -11,8 +11,8 @@ from unittest.mock import patch
 
 ASSIGNMENT_DIR = Path(__file__).resolve().parent
 PROGRAM = ASSIGNMENT_DIR / "a6_300349204" / "a6_part1_300349204.py"
-TRANSCRIPT = ASSIGNMENT_DIR / "a6_part1_test_results.txt"
-REPEATED_OUTPUT_LIMIT = 1
+TRANSCRIPT = ASSIGNMENT_DIR / "a6_300349204" / "a6_part1_testing_300349204.txt"
+REPEATED_OUTPUT_LIMIT = 2
 
 
 class RepeatedOutputLimit(BaseException):
@@ -29,12 +29,15 @@ def run_program(answers):
     consumed_answers = 0
 
     def terminal_input(prompt=""):
+        nonlocal last_output, repeated_output
         nonlocal consumed_answers
         try:
             answer = next(answers)
         except StopIteration as error:
             raise EOFError("test input exhausted") from error
         consumed_answers += 1
+        last_output = None
+        repeated_output = 0
         output.write(prompt + answer + "\n")
         return answer
 
@@ -54,8 +57,9 @@ def run_program(answers):
     try:
         with patch.object(builtins, "input", side_effect=terminal_input):
             with patch.object(builtins, "print", side_effect=terminal_print):
-                with contextlib.redirect_stdout(output):
-                    namespace = runpy.run_path(str(PROGRAM), run_name="__main__")
+                with patch.object(builtins, "exit", return_value=None):
+                    with contextlib.redirect_stdout(output):
+                        namespace = runpy.run_path(str(PROGRAM), run_name="__main__")
     except RepeatedOutputLimit:
         output.write("[Test stopped after repeated output from the program.]\n")
     except EOFError as error:
@@ -72,8 +76,9 @@ def load_functions():
         return next(answers)
 
     with patch.object(builtins, "input", side_effect=terminal_input):
-        with contextlib.redirect_stdout(output):
-            return runpy.run_path(str(PROGRAM), run_name="__main__")
+        with patch.object(builtins, "exit", return_value=None):
+            with contextlib.redirect_stdout(output):
+                return runpy.run_path(str(PROGRAM), run_name="__main__")
 
 
 def run_function_examples(namespace):
@@ -87,7 +92,10 @@ def run_function_examples(namespace):
         repeated_output = 0
 
         def terminal_input(prompt=""):
+            nonlocal last_output, repeated_output
             answer = next(remaining_answers)
+            last_output = None
+            repeated_output = 0
             output.write(prompt + answer + "\n")
             return answer
 
@@ -132,10 +140,10 @@ def run_function_examples(namespace):
     with contextlib.redirect_stdout(output):
         original_print(">>> d")
         original_print(words)
-        original_print('>>> find_coexistance(d," the has")')
-        original_print(namespace["find_coexistance"](words, " the has"))
-        original_print('>>> find_coexistance(d," the is ")')
-        original_print(namespace["find_coexistance"](words, " the is "))
+        original_print('>>> find_coexistance(d,"      the       has")')
+        original_print(namespace["find_coexistance"](words, "      the       has"))
+        original_print('>>> find_coexistance(d,"     the         is ")')
+        original_print(namespace["find_coexistance"](words, "     the         is "))
         original_print(">>>")
 
         original_print('>>> normalize_word("Can\'t")')
@@ -154,9 +162,11 @@ def main():
     os.chdir(ASSIGNMENT_DIR)
     try:
         # Test filename retries and every Einstein search in fresh main runs.
-        output, _, _ = run_program(["b.txt", "grrrr", "einstein.txt", "the"])
+        output, _, _ = run_program(
+            ["b.txt", "grrrr", "einstein.txt", "the", "q"]
+        )
         sections.append(output)
-        output, _, _ = run_program(["grrrr", "einstein.txt", "the"])
+        output, _, _ = run_program(["grrrr", "einstein.txt", "the", "q"])
         sections.append(output)
 
         def test_queries(filename, queries):
@@ -169,8 +179,8 @@ def main():
                 sections.append(output)
 
         einstein_queries = [
-            "the",
-            "the is",
+            "          the",
+            "the           is",
             "true knowledge imagination",
             "bla",
             "can't",
